@@ -61,7 +61,14 @@ const baseTheme = EditorView.theme({
     lineHeight: '1.7',
   },
   '.cm-content': { padding: '16px 0 40vh' },
-  '.cm-line': { padding: '0 20px 0 12px' },
+  // 正文紧贴行号栏，只留一点呼吸空间
+  '.cm-line': { padding: '0 20px 0 4px' },
+  // 行号与预览区用同一套无衬线字体；等宽数字保证多位行号右对齐
+  '.cm-gutters': { fontFamily: 'var(--ul-font-sans)', fontVariantNumeric: 'tabular-nums' },
+  '.cm-lineNumbers .cm-gutterElement': { padding: '0 2px 0 8px' },
+  // 折叠箭头列收窄：它在行号右侧，默认宽度会把正文往右推
+  '.cm-foldGutter .cm-gutterElement': { width: '12px', textAlign: 'center' },
+  '.cm-foldGutter span': { padding: '0' },
   '&.cm-focused': { outline: 'none' },
 })
 
