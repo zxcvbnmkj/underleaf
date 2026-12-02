@@ -32,6 +32,7 @@ import SharePanel from './SharePanel.vue'
 import { useNoteEditor } from '@/composables/useNoteEditor'
 import { useWorkspaceStore } from '@/stores/workspace'
 import { formatDateTime } from '@/utils/format'
+import { countWords } from '@/utils/markdown'
 import { exportNote, type ExportFormat } from '@/api/export'
 import { uploadImage } from '@/api/images'
 import { ApiError } from '@/api/http'
@@ -155,6 +156,10 @@ async function commitTitle() {
     title.value = meta.value.title
   }
 }
+
+// ---------- 字数 ----------
+/** 分栏（窄屏为编辑）模式下显示在标题和保存状态之间 */
+const wordCountText = computed(() => `${countWords(content.value).toLocaleString('zh-CN')} 字`)
 
 // ---------- 保存时机 ----------
 /** 编辑器失去焦点时立即保存（例如点去别处、切换窗口） */
@@ -282,6 +287,9 @@ const split = ref<InstanceType<typeof EditorSplit>>()
         <span ref="titleMeasure" class="title-measure" aria-hidden="true">{{
           title || '笔记标题'
         }}</span>
+        <span v-if="savedMode === 'split'" class="word-count" title="字数">{{
+          wordCountText
+        }}</span>
         <SaveStatus :status="status" :error="lastError" @save="editor.save()" />
         <div class="toolbar-spacer" />
         <NTooltip>
@@ -391,6 +399,12 @@ const split = ref<InstanceType<typeof EditorSplit>>()
   font-size: 15px;
   font-weight: 600;
   pointer-events: none;
+}
+.word-count {
+  font-size: 12px;
+  color: var(--ul-text-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .toolbar-spacer {
   flex: 1;
